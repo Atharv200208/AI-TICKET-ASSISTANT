@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "dev": "nodemon index.js",
-    "inngest-dev": "npx inngest-cli dev -u http://localhost:3000/api/inngest -p 8288"
+    "inngest-dev": "npx inngest-cli dev -u http://localhost:3000/api/inngest -p 8288",
+    "seed:admin": "node ./scripts/seedAdmin.js"
   },
   "keywords": [],
   "author": "",

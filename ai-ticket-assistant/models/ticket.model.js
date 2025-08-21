@@ -15,6 +15,10 @@ const ticketSchema = new mongoose.Schema({
         default: "open",
         enum:["open", "in-progress", "closed"]
     },
+    moderatorApproved:{
+        type: Boolean,
+        default: false,
+    },
     createdBy:{
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
