@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom"
 import ReactMarkdown from "react-markdown"
+import SafeMarkdown from "../components/safe-markdown";
 
 export default function TicketDetailsPage() {
     const { id } = useParams()
@@ -40,6 +41,12 @@ export default function TicketDetailsPage() {
 
     if (loading) return <div className="text-center mt-10">Loading Ticket Details...</div>
     if (!ticket) return <div className="text-center mt-10">Ticket Not found</div>
+    /* console.log("typeof description:", typeof ticket.description);
+    // console.log("isArray:", Array.isArray(ticket.description));
+    // console.log("isNull:", ticket.description === null);
+    // console.log("stringified:", JSON.stringify(ticket.description));
+    // console.log("raw (repr):", ticket.description && ticket.description.replace ? ticket.description.replace(/\r/g, "\\r").replace(/\n/g, "\\n") : ticket.description);*/
+    
 
     return (
     <div className="max-w-3xl mx-auto p-4">
@@ -73,7 +80,7 @@ export default function TicketDetailsPage() {
               <div>
                 <strong>Helpful Notes:</strong>
                 <div className="prose max-w-none rounded mt-2">
-                  <ReactMarkdown>{ticket.helpfulNotes}</ReactMarkdown>
+                <SafeMarkdown>{ticket.description}</SafeMarkdown>
                 </div>
               </div>
             )}

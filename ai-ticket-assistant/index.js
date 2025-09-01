@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import userRoutes from './routes/user.routes.js'
 import ticketRoutes from "./routes/ticket.routes.js"
+import adminRoutes from "./routes/admin.routes.js"
 import { serve } from 'inngest/express'
 import { inngest } from './inngest/client.js';
 import { signup } from './inngest/functions/signup.js'
@@ -21,6 +22,7 @@ app.use(express.json())
 app.get('/test', (req, res) => res.send('OK'));
 app.use('/api/auth', userRoutes)
 app.use('/api/tickets', ticketRoutes)
+app.use('api/admin', adminRoutes)
 app.use(
     "/api/inngest", serve({
         client: inngest,

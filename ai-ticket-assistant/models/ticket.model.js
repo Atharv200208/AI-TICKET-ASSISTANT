@@ -1,5 +1,26 @@
 import mongoose from 'mongoose';
 
+const StatusHistorySchema = new mongoose.Schema({
+    from: {
+        type: String,
+    },
+    to:{
+        type: String,
+        required: true,
+    },
+    changedBy:{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+    },
+    changedAt:{
+        type: Date,
+        default: Date.now,
+    },
+    note:{
+        type: String,   
+    }
+})
 
 const ticketSchema = new mongoose.Schema({
     title:{
@@ -19,6 +40,7 @@ const ticketSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
+    statusHistory:[StatusHistorySchema],
     createdBy:{
         type: mongoose.Schema.Types.ObjectId,
         ref: "User"
